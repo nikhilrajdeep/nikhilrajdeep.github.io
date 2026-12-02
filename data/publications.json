@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-01",
+  "updated": "2026-12-02",
   "scholarProfile": "https://scholar.google.com/citations?user=Tq4KyvUAAAAJ&hl=en",
-  "scholarTotalCitations": 39,
+  "scholarTotalCitations": 40,
   "scholarHIndex": 3,
   "scholarI10Index": 2,
   "notes": "Google Scholar total includes citations to indexed preprints. Published article count excludes preprints and in-press chapters. Conference count includes four upcoming contributions. Matching arXiv and EarthArXiv river-management preprints are linked to the published PLOS Water article and are not counted twice.",
@@ -319,7 +319,7 @@
       "volume": "327",
       "issue": null,
       "pages": "110271",
-      "citations": 1,
+      "citations": 2,
       "citationUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2006501631391462130",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Tq4KyvUAAAAJ&citation_for_view=Tq4KyvUAAAAJ:Y0pCki6q_DkC",
       "url": "https://www.sciencedirect.com/science/article/pii/S0378377426001526",
