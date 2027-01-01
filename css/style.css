@@ -747,7 +747,12 @@ input[type="range"] { width: 100%; accent-color: var(--hero-accent); height: 1.6
 /* Research atlas */
 .nav__bar > nav {margin-left:auto}
 .hero {background:radial-gradient(ellipse at 73% 45%,#102936,transparent 51%),#060f18}
-.hero__name::before,.hero__name::after {display:none}
+.hero__name h1 {
+  color:color-mix(in srgb, #fff0b0 calc(var(--acquisition,0) * 100%),var(--hero-fg));
+  text-shadow:0 0 24px rgb(255 206 71 / calc(var(--acquisition,0) * .43));
+}
+#motionToggle {order:2;width:44px;padding:0;border-color:#87b6bf55}
+@media(max-width:380px){.locations button{padding-inline:.65rem}}
 .hero__roles {font:500 clamp(.72rem,1vw,.95rem)/1.5 var(--mono);letter-spacing:.08em;white-space:normal}
 .hero__line {max-width:45ch;line-height:1.55}
 .hero__cta {gap:1rem;margin-top:1.7rem}

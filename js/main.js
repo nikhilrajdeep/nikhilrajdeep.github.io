@@ -8,7 +8,7 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   };
-  const reducedMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ───────────── Theme ───────────── */
   const root = document.documentElement;
@@ -125,13 +125,13 @@
     let width = 1, height = 1, corners = [];
     function measure() {
       width = frame.clientWidth;
-      height = frame.clientHeight + 80;
-      const top = 80 + parseFloat(getComputedStyle(frame).paddingTop);
+      height = svg.clientHeight;
+      const top = height - frame.clientHeight + parseFloat(getComputedStyle(frame, "::before").top);
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
       corners = [[1, top], [width - 1, top], [width - 1, height - 1], [1, height - 1]];
       track.setAttribute('d', `M-60 55 Q${width / 2} -7 ${width + 60} 55`);
     }
-    new ResizeObserver(measure).observe(frame);
+    new ResizeObserver(() => { measure(); if (!playing) render(performance.now()); }).observe(frame);
     document.fonts.ready.then(measure);
     measure();
     const smooth = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
@@ -145,13 +145,29 @@
         beam: `M${origin} L${corners.map(c => c.join(' ')).join(' L')} Z`
       };
     };
-    let elapsed = 0, previous = 0;
+    const toggle = $('motionToggle');
+    let elapsed = motionPreference.matches ? 3600 : 1450, previous = 0, playing, animation;
+    function setPlaying(value) {
+      playing = value;
+      toggle.title = playing ? 'Pause animations' : 'Play animations';
+      toggle.setAttribute('aria-label', toggle.title);
+      toggle.textContent = playing ? 'Ⅱ' : '▶';
+      previous = 0;
+      cancelAnimationFrame(animation);
+      animation = requestAnimationFrame(render);
+    }
+    toggle.onclick = () => setPlaying(!playing);
+    motionPreference.addEventListener('change', () => setPlaying(!motionPreference.matches));
     function render(t) {
-      if (previous && heroVisible && !document.hidden) elapsed += Math.min(t - previous, 80);
+      if (previous && heroVisible && !document.hidden && playing) {
+        const dt = Math.min(t - previous, 100);
+        elapsed += dt;
+        hero.rotateGlobe?.(t, dt);
+      }
       previous = t;
-      // A 12-second pass followed by a 4-second quiet interval.
-      const p = reducedMotion ? .40 : Math.min(1, (elapsed % 16000) / 12000);
-      const acquisition = reducedMotion ? 0 : smooth((p - .18) / .1) * (1 - smooth((p - .72) / .12));
+      // Match the gold name frame to the satellite's position along the orbit.
+      const p = (elapsed % 9000) / 9000;
+      const acquisition = smooth((p - .12) / .13) * (1 - smooth((p - .75) / .13));
       const fade = smooth(p / .08) * (1 - smooth((p - .92) / .08));
       const g = geometry(p);
       sat.setAttribute('transform', g.transform);
@@ -167,9 +183,9 @@
         station.rays.setAttribute('d', past.rays);
         station.group.setAttribute('opacity', smooth((p - station.phase) / .035) * (1 - smooth((p - .86) / .14)) * (.18 + i * .07));
       });
-      if (!reducedMotion) requestAnimationFrame(render);
+      if (playing) animation = requestAnimationFrame(render);
     }
-    requestAnimationFrame(render);
+    setPlaying(!motionPreference.matches);
   }
   initNameOrbit();
 

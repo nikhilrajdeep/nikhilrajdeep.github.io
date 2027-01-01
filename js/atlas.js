@@ -76,13 +76,35 @@
     }
     draw();
   }).catch(()=>canvas.setAttribute('aria-label','Location overview. Coastline data unavailable.'));
-  let drag;
+  let drag, resumeAt=0, accumulated=0;
+  const imagery=document.querySelector('#map');
+  const hold=()=>{resumeAt=performance.now()+3500;};
+  for(const event of ['pointerdown','pointerup','wheel','keydown']){
+    imagery.addEventListener(event,hold,{passive:true});
+  }
+  home.rotateGlobe=(time,dt)=>{
+    if(drag || time<resumeAt)return;
+    accumulated+=dt;
+    if(accumulated<32)return;
+    const step=accumulated*.008;
+    accumulated=0;
+    if(imagery.hidden){
+      lon=(lon+step)%360;
+      draw();
+    } else {
+      const map=window.__globe;
+      if(map && !map.isMoving() && map.getZoom()<4.5){
+        const c=map.getCenter();
+        map.jumpTo({center:[c.lng+step,c.lat]});
+      }
+    }
+  };
   canvas.onpointerdown=e=>{
     cancelAnimationFrame(frame);
     drag={x:e.clientX,lon};
     canvas.setPointerCapture(e.pointerId);
   };
-  canvas.onlostpointercapture=()=>{drag=null;};
+  canvas.onlostpointercapture=()=>{drag=null;hold();};
   canvas.onpointermove=e=>{
     if(!drag)return;
     lon=drag.lon-(e.clientX-drag.x)*180/Math.min(canvas.clientWidth,canvas.clientHeight);
@@ -91,13 +113,13 @@
   };
   canvas.onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-    e.preventDefault();
+    e.preventDefault();hold();
     cancelAnimationFrame(frame);
     lon+=e.key==='ArrowLeft'?-10:10;
     draw();
   };
   buttons.forEach((button,i)=>button.onclick=()=>{
-    active=i;
+    active=i;hold();
     buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
     const center=home.locationCenter=places[i].slice(0,2);
     window.__globe?.easeTo({center,zoom:2.4,duration:reduce.matches?0:1100});

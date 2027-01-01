@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.css">
 <!-- @end -->
 <!-- @build:site-css -->
-<link rel="stylesheet" href="css/style.css?v=atlas-1">
+<link rel="stylesheet" href="css/style.css?v=atlas-2">
 <!-- @end -->
 </head>
 <body>
@@ -95,6 +95,7 @@
   <div class="locations" role="group" aria-label="Explore locations on the globe">
     <button aria-pressed="true" data-place="0">Florida</button>
     <button aria-pressed="false" data-place="1">India</button>
+    <button id="motionToggle" type="button" aria-label="Pause animations" title="Pause animations">Ⅱ</button>
     <button id="imagery" aria-pressed="false" hidden>Satellite</button>
   </div>
   <a class="scroll-hint" href="#about">About me ↓</a>
@@ -346,8 +347,8 @@
 <script defer src="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
 <script defer src="js/config.js"></script>
 <script defer src="js/layers.js"></script>
-<script src="js/atlas.js"></script>
-<script defer src="js/main.js?v=atlas-1"></script>
+<script src="js/atlas.js?v=atlas-2"></script>
+<script defer src="js/main.js?v=atlas-2"></script>
 <script defer src="js/experience.js?v=20261019-hybrid"></script>
 <script defer src="js/publications.js?v=20261019-publications"></script>
 <!-- @end -->
