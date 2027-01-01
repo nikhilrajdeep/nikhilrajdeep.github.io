@@ -48,7 +48,7 @@
       heroVisible = es[0].isIntersecting;
     }, { rootMargin: '-56px 0px 0px 0px', threshold: 0 }).observe(hero);
 
-    const sections = ['about', 'experience', 'research', 'publication', 'news', 'teaching', 'contact', 'cv']
+    const sections = ['about', 'experience', 'research', 'publication', 'news', 'teaching', 'blogs', 'youtube', 'contact', 'cv']
       .map((id) => $(id)).filter(Boolean);
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((en) => {

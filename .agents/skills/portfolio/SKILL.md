@@ -2,6 +2,7 @@
 name: portfolio
 description: Maintain Nikhil Raj Deep's scientific portfolio, interactive globe, research and publications on GitHub Pages.
 ---
+Keep Blogs and YouTube in both menus and retain their under-development sections until content is supplied.
 Preserve accessible HTML, existing section links, theme switcher, and direct links to the CV. Use restrained editorial typography, dark ocean tones and amber field markers. Anchor the homepage in the scientific question and credit data sources. Never invent achievements or present illustrative graphics as measured data.
 Use the existing static architecture. Edit data/publications.json and run node scripts/build-publications.cjs for publication updates. Preserve automated refresh markers. Never put private credentials here.
 Serve the root with python -m http.server. Test at 360, 390, 768, 1060 and 1440 CSS pixels, including reduced motion, keyboard navigation, both themes, failed map requests and no WebGL. Check the CV, project filters, publication search and all section anchors. Review screenshots and horizontal overflow. Keep this file free of secrets because the site is public.
