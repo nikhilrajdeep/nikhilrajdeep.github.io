@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nikhil Raj Deep</title>
+<title>Nikhil Raj Deep | Remote Sensing &amp; Soil Physics</title>
 <meta name="description" content="Nikhil Raj Deep — Applied Scientist, Developer and Remote Sensing practitioner. Root-zone soil moisture, L-band microwave radiometry and physics-constrained machine learning.">
 <meta name="theme-color" content="#070c12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.css">
 <!-- @end -->
 <!-- @build:site-css -->
-<link rel="stylesheet" href="css/style.css?v=20261019-credentials">
+<link rel="stylesheet" href="css/style.css?v=atlas-1">
 <!-- @end -->
 </head>
 <body>
@@ -27,11 +27,9 @@
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#research">Research</a></li>
-        <li><a href="#publication">Publication</a></li>
+        <li><a href="#publication">Publications</a></li>
         <li><a href="#news">Recognition</a></li>
         <li><a href="#teaching">Teaching</a></li>
-        <li><a href="#blogs">Blogs</a></li>
-        <li><a href="#youtube">Youtube</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -49,11 +47,9 @@
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#research">Research</a></li>
-      <li><a href="#publication">Publication</a></li>
+      <li><a href="#publication">Publications</a></li>
       <li><a href="#news">Recognition</a></li>
       <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#blogs">Blogs</a></li>
-      <li><a href="#youtube">Youtube</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -62,7 +58,8 @@
 <main>
 <!-- ═════════ HOME — interactive globe ═════════ -->
 <section class="hero" id="home" aria-label="Interactive globe">
-  <div class="map" id="map" role="application" aria-label="Interactive 3D globe. Drag to rotate, scroll or pinch to zoom."></div>
+  <div class="map" id="atlas"><canvas width="960" height="960" tabindex="0" role="img" aria-label="Research globe. Drag or use left and right arrow keys to rotate. Select Florida or India below to recenter."></canvas></div>
+  <div class="map" id="map" hidden role="application" aria-label="Interactive 3D globe. Drag to rotate, use controls or pinch to zoom."></div>
 
   <div class="hero__copy">
     <div class="hero__name">
@@ -86,16 +83,21 @@
       </svg>
       <h1>Nikhil Raj Deep</h1>
     </div>
-    <p class="hero__roles">Applied Scientist, Developer and Remote Sensing Practitioner</p>
-    <p class="hero__line">I build geospatial and remote sensing systems that connect field measurements, earth observation and physics guided AI.</p>
+    <p class="hero__roles">Remote sensing · Soil physics · Geospatial AI</p>
+    <p class="hero__line">I study how much water crops can reach beneath the surface. At the University of Florida, I combine satellite observations, drone surveys and soil measurements to answer that question.</p>
     <div class="hero__cta">
-      <a class="btn btn--primary" href="#research">See my research</a>
-      <a class="btn btn--ghost" href="#about">About me</a>
+      <a class="btn btn--primary" href="#research">Explore research ↓</a>
+      <a class="btn btn--ghost" href="assets/Nikhil_Raj_Deep_CV.pdf" target="_blank" rel="noopener">View CV ↗</a>
     </div>
   </div>
 
   <a class="maptiler-logo" id="maptilerLogo" href="https://www.maptiler.com" target="_blank" rel="noopener" hidden aria-label="MapTiler"><img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler" height="22"></a>
-  <div class="scroll-hint" aria-hidden="true">Scroll ↓</div>
+  <div class="locations" role="group" aria-label="Explore locations on the globe">
+    <button aria-pressed="true" data-place="0">Florida</button>
+    <button aria-pressed="false" data-place="1">India</button>
+    <button id="imagery" aria-pressed="false" hidden>Satellite</button>
+  </div>
+  <a class="scroll-hint" href="#about">About me ↓</a>
 </section>
 
 <!-- ═════════ ABOUT ═════════ -->
@@ -120,7 +122,7 @@
     <div class="about-chapters">
       <section class="about-chapter" id="about-background" aria-label="Research &amp; background">        <div class="about-label">Research &amp; background</div>
         <p class="academic-lead">I am a PhD candidate in Soil, Water, and Ecosystem Sciences at the <strong>University of Florida</strong>, working with <strong>Dr. Ebrahim Babaeian</strong>.</p>
-        <p>My doctoral research examines soil moisture, hydraulic soil properties and water fluxes at the field scale. I combine L band microwave radiometry, field measurements, radiative transfer modelling and machine learning to estimate moisture at different soil depths and understand how water moves through Florida’s sandy agricultural soils. I study the effective depth of microwave emission to improve estimates of moisture in the root zone. I also develop physics guided neural pedotransfer functions for soil water retention and hydraulic properties, alongside methods for downscaling and forecasting SMAP soil moisture.</p>
+        <p>My doctoral research examines soil moisture, hydraulic soil properties and water fluxes at the field scale. I combine L-band microwave radiometry, field measurements, radiative transfer modelling and machine learning to estimate moisture at different soil depths and understand how water moves through Florida’s sandy agricultural soils. I study the effective depth of microwave emission to improve estimates of moisture in the root zone. I also develop physics guided neural pedotransfer functions for soil water retention and hydraulic properties, alongside methods for downscaling and forecasting SMAP soil moisture.</p>
         <p>Before joining UF, I worked as a Research Scientist at the <strong>National Remote Sensing Centre, Indian Space Research Organisation (ISRO)</strong>. There, I worked on national land use and land cover mapping, automated mapping workflows, shifting cultivation and soil organic carbon estimation using PRISMA imaging spectroscopy. My earlier research at IIT Kharagpur explored mangrove species, leaf chlorophyll and carbon stocks using field inventories and AVIRIS NG imagery. At the Defence Terrain Research Laboratory, I developed spectral libraries and models of soil texture and worked on flood monitoring. These experiences continue to shape my interests in agriculture, vegetation dynamics, soil, water and environmental change.</p>
 </section>
 <section class="about-chapter" id="about-questions" aria-label="The questions that guide my work">        <div class="research-focus">
@@ -155,7 +157,7 @@
       <article><h4>GIS software &amp; packages</h4><ul><li>ArcGIS Desktop</li><li>ArcGIS Pro</li><li>QGIS</li><li>ENVI</li><li>ERDAS</li><li>SNAP</li><li>Global Mapper</li><li>Google Earth Pro</li><li>GeoLibre</li><li>Agisoft Metashape</li></ul></article>
       <article><h4>Remote sensing technologies</h4><ul><li>Multispectral remote sensing</li><li>Hyperspectral remote sensing</li><li>Active microwave remote sensing</li><li>Passive microwave remote sensing</li></ul></article>
       <article><h4>Physical models</h4><ul><li>HYDRUS</li><li>ARTMO</li><li>Radiative transfer modelling</li><li>Soil hydraulic pedotransfer functions</li></ul></article>
-      <article class="toolkit-field"><h4>Field instruments</h4><ul><li>LAI 2200C Plant Canopy Analyzer</li><li>Laser Range Finder</li><li>Spectroradiometer covering 350 to 2500 nm</li><li>Portable L band microwave radiometers</li><li>SPAD chlorophyll meter</li><li>PR2 soil moisture sensor</li><li>Acclima TDR</li><li>Apogee NDVI sensor</li><li>Apogee TIR sensor</li><li>Pika L Resonon Hyperspectral Camera</li></ul></article>
+      <article class="toolkit-field"><h4>Field instruments</h4><ul><li>LAI 2200C Plant Canopy Analyzer</li><li>Laser Range Finder</li><li>Spectroradiometer covering 350 to 2500 nm</li><li>Portable L-band microwave radiometers</li><li>SPAD chlorophyll meter</li><li>PR2 soil moisture sensor</li><li>Acclima TDR</li><li>Apogee NDVI sensor</li><li>Apogee TIR sensor</li><li>Pika L Resonon Hyperspectral Camera</li></ul></article>
     </div>
 </section>
 <section class="about-chapter" id="about-community" aria-label="Beyond the lab">    <div class="beyond-lab"><div><div class="about-label">Science is a shared pursuit</div><h3>Beyond the lab</h3></div><div><p>I serve as Vice President of the SWES graduate student association and as a research coordinator in the Data Science and Informatics club at UF. I’m a member of ASPRS, SSSA and the AI² (AI Square) Center club.</p><p>I am also working with my advisor, <strong>Dr. Ebrahim Babaeian</strong>, to start a <strong>Remote Sensing &amp; AI student club</strong> in SWES. The club will be a space to connect people, exchange methods and learn together.</p></div></div></section>
@@ -189,7 +191,7 @@
           <div class="career-date">January 2025 to present <span>Current</span></div><div class="career-place">Gainesville, Florida, United States</div><h3>Doctoral Student and Graduate Research Assistant</h3><p class="career-institution">University of Florida</p><p class="career-department">Department of Soil, Water, and Ecosystem Sciences</p><ul>
             <li>Automated radiative transfer modelling to estimate soil moisture at different depths across Florida.</li>
             <li>Developed a semi automated Google Earth Engine workflow for near real time soil moisture estimation.</li>
-            <li>Used portable L band microwave radiometers and other field sensors to develop an interactive application for brightness temperature simulation and soil moisture estimation in agricultural fields.</li>
+            <li>Used portable L-band microwave radiometers and other field sensors to develop an interactive application for brightness temperature simulation and soil moisture estimation in agricultural fields.</li>
             <li>Created a phenology based algorithm to produce cloud free and gap filled imagery for Florida.</li>
           </ul><p class="career-aside">Doctoral research with Dr. Ebrahim Babaeian on soil moisture, hydraulic soil properties and water fluxes at the field scale.</p>
         </article>
@@ -240,7 +242,7 @@
 <section class="section" id="research">
   <div class="wrap">
     <div class="kicker">03 · Research</div>
-    <h2>What I am working on</h2>
+    <h2>Research projects</h2>
     <div class="grid cols-3">
       <article class="card">
         <span class="tag">Microwave</span>
@@ -320,20 +322,20 @@
 <section class="section teaching-section" id="teaching"><div class="wrap"><div class="kicker">06 · Teaching</div><h2>Learning through practice.</h2><p class="section-intro">From soil laboratories to geospatial analysis, I help students connect observations with understanding.</p><ol class="teaching-timeline"><li><time>Fall 2025 &amp; 2026</time><article><h3>Introduction to Soils in the Environment Lab</h3><p class="teaching-institution">University of Florida</p><span class="teaching-meta">SWS 3022L · Approximately 30 students</span><p>Assisted undergraduate laboratories on soil physical, chemical and biological properties. Guided data collection, analysis and interpretation using R and ArcGIS Pro.</p></article></li><li><time>Spring 2021</time><article><h3>Forest Remote Sensing Laboratory</h3><p class="teaching-institution">Indian Institute of Technology Kharagpur</p><span class="teaching-meta">18 students · Semester-long laboratory</span><p>Independently designed and delivered the course, including assignments, grading rubrics and practical exercises in vegetation mapping, spectral analysis and remote sensing interpretation.</p></article></li><li><time>Fall 2017</time><article><h3>GIS Laboratory</h3><p class="teaching-institution">Birla Institute of Technology, Mesra</p><span class="teaching-meta">Undergraduate laboratory instruction</span><p>Taught spatial data acquisition, geodatabase management and cartographic visualization using ArcGIS and QGIS.</p></article></li></ol><div class="teaching-workshops"><h3>Workshops &amp; mentoring</h3><p><strong>National Remote Sensing Centre</strong> · Delivered a Google Earth Engine resource monitoring workshop for 15 government officials.</p><p><strong>Defence Terrain Research Laboratory</strong> · Trained six trainees in atmospheric correction of Hyperion imagery.</p><p><strong>Indian Institute of Technology Kharagpur</strong> · Supported undergraduate research on mapping the mangrove extent of Bhitarkanika, Odisha.</p></div></div></section>
 
 <!-- ═════════ BLOGS ═════════ -->
-<section class="section development-section" id="blogs"><div class="wrap development-layout"><div class="development-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zM13 7a3 3 0 0 1 3-3h5v15h-4a4 4 0 0 0-4 2"/></svg></div><div><div class="kicker">07 · Blogs</div><h2>Notes from the field</h2><p>Writing on remote sensing, geospatial tools and the questions behind my research.</p><span class="development-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h12M6 21h12M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg> Under development</span></div></div></section>
+
 
 <!-- ═════════ YOUTUBE ═════════ -->
-<section class="section development-section" id="youtube"><div class="wrap development-layout"><div class="development-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3z"/></svg></div><div><div class="kicker">08 · YouTube</div><h2>Ideas in motion</h2><p>Videos and practical tutorials on geospatial science and remote sensing.</p><span class="development-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h12M6 21h12M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg> Under development</span></div></div></section>
+
 
 <!-- ═════════ CONTACT ═════════ -->
-<section class="section contact-section" id="contact"><div class="wrap"><div class="kicker">09 · Contact</div><h2>Let’s connect.</h2><div class="grid cols-2"><div><p class="lead">For research collaborations, geospatial projects or a conversation about soil, water and remote sensing.</p><a class="contact-email" href="mailto:nikhildeep@ufl.edu">nikhildeep@ufl.edu <span aria-hidden="true">↗</span></a></div><ul class="contact-list"><li><span>Based in</span><span>Gainesville, Florida, United States</span></li><li><span>Affiliation</span><span>Department of Soil, Water, and Ecosystem Sciences<br>University of Florida</span></li><li><span>Connect</span><span class="contact-socials"><a href="https://www.linkedin.com/in/nikhilrajdeep/">LinkedIn ↗</a><a href="https://github.com/nikhilrajdeep">GitHub ↗</a><a href="https://scholar.google.com/citations?user=Tq4KyvUAAAAJ&amp;hl=en">Google Scholar ↗</a></span></li></ul></div></div></section>
+<section class="section contact-section" id="contact"><div class="wrap"><div class="kicker">07 · Contact</div><h2>Let’s connect.</h2><div class="grid cols-2"><div><p class="lead">For research collaborations, geospatial projects or a conversation about soil, water and remote sensing.</p><a class="contact-email" href="mailto:nikhildeep@ufl.edu">nikhildeep@ufl.edu <span aria-hidden="true">↗</span></a></div><ul class="contact-list"><li><span>Based in</span><span>Gainesville, Florida, United States</span></li><li><span>Affiliation</span><span>Department of Soil, Water, and Ecosystem Sciences<br>University of Florida</span></li><li><span>Connect</span><span class="contact-socials"><a href="https://www.linkedin.com/in/nikhilrajdeep/">LinkedIn ↗</a><a href="https://github.com/nikhilrajdeep">GitHub ↗</a><a href="https://scholar.google.com/citations?user=Tq4KyvUAAAAJ&amp;hl=en">Google Scholar ↗</a></span></li></ul></div></div></section>
 
 
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <p>© <span id="year">2026</span> Nikhil Raj Deep. Globe imagery: MapTiler satellite (or Esri World Imagery) with Esri place names and borders.</p>
+    <p>© <span id="year">2027</span> Nikhil Raj Deep. Satellite imagery: MapTiler satellite (or Esri World Imagery) with Esri place names and borders.</p>
     <div class="footer-visits"><span>Total visits</span><img src="https://hits.dwyl.com/nikhilrajdeep/portfolio-website.svg?style=flat-square&amp;label=Visits&amp;color=1d6b62" alt="Website visit counter" height="20" referrerpolicy="no-referrer"><small>Counting from October 2026</small></div>
   </div>
 </footer>
@@ -341,12 +343,13 @@
 <!-- @build:preview-flags -->
 <!-- @end -->
 <!-- @build:scripts -->
-<script src="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
-<script src="js/config.js"></script>
-<script src="js/layers.js"></script>
-<script src="js/main.js?v=20261019-sticky"></script>
-<script src="js/experience.js?v=20261019-hybrid"></script>
-<script src="js/publications.js?v=20261019-publications"></script>
+<script defer src="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/layers.js"></script>
+<script src="js/atlas.js"></script>
+<script defer src="js/main.js?v=atlas-1"></script>
+<script defer src="js/experience.js?v=20261019-hybrid"></script>
+<script defer src="js/publications.js?v=20261019-publications"></script>
 <!-- @end -->
 </body>
 </html>

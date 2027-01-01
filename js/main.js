@@ -48,7 +48,7 @@
       heroVisible = es[0].isIntersecting;
     }, { rootMargin: '-56px 0px 0px 0px', threshold: 0 }).observe(hero);
 
-    const sections = ['about', 'experience', 'research', 'publication', 'news', 'teaching', 'blogs', 'youtube', 'contact', 'cv']
+    const sections = ['about', 'experience', 'research', 'publication', 'news', 'teaching', 'contact', 'cv']
       .map((id) => $(id)).filter(Boolean);
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -126,7 +126,7 @@
     function measure() {
       width = frame.clientWidth;
       height = frame.clientHeight + 80;
-      const top = 80 + parseFloat(getComputedStyle(frame, '::before').top);
+      const top = 80 + parseFloat(getComputedStyle(frame).paddingTop);
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
       corners = [[1, top], [width - 1, top], [width - 1, height - 1], [1, height - 1]];
       track.setAttribute('d', `M-60 55 Q${width / 2} -7 ${width + 60} 55`);
@@ -150,7 +150,7 @@
       if (previous && heroVisible && !document.hidden) elapsed += Math.min(t - previous, 80);
       previous = t;
       // A 12-second pass followed by a 4-second quiet interval.
-      const p = reducedMotion ? .12 : Math.min(1, (elapsed % 16000) / 12000);
+      const p = reducedMotion ? .40 : Math.min(1, (elapsed % 16000) / 12000);
       const acquisition = reducedMotion ? 0 : smooth((p - .18) / .1) * (1 - smooth((p - .72) / .12));
       const fade = smooth(p / .08) * (1 - smooth((p - .92) / .08));
       const g = geometry(p);
@@ -177,12 +177,35 @@
   function hasWebGL() {
     try {
       const c = document.createElement('canvas');
-      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+      return !!(c.getContext('webgl2'));
     } catch (e) { return false; }
   }
   if (!window.maplibregl || !hasWebGL()) return;   // no WebGL: the rest of the site still works
 
-  const HOME = { lng: -82.3, lat: 24 };
+  const switcher = $('imagery');
+  switcher.hidden = false;
+  let userZoomed = false;
+  switcher.onclick = () => {
+    const enabled = $('map').hidden;
+    $('map').hidden = !enabled;
+    $('atlas').hidden = enabled;
+    switcher.setAttribute('aria-pressed', String(enabled));
+    if (!enabled) {
+      $('maptilerLogo').hidden = true;
+      return;
+    }
+    try {
+      if (!window.__globe) createMap();
+      const map = window.__globe;
+      map.resize();
+      map.jumpTo({center: hero.locationCenter, zoom: fitZoom()});
+      $('maptilerLogo').hidden = CFG.basemap.provider !== 'maptiler';
+    } catch {
+      switcher.click();
+      switcher.hidden = true;
+    }
+  };
+
   const isWide = () => window.innerWidth >= 1000;
   const isDesktop = () => window.innerWidth >= 700;
   function padding() {
@@ -200,87 +223,66 @@
 
   let imageryUrl = CFG.basemap.imagery, imageryMax = CFG.basemap.imageryMaxzoom, imageryAttr = CFG.basemap.attribution;
   const logo = $('maptilerLogo');
-  if (logo) logo.hidden = CFG.basemap.provider !== 'maptiler';
   const landSrc = window.LAND_GEOJSON || new URL('data/land-110m.geojson', document.baseURI).href;
 
-  const map = new maplibregl.Map({
-    container: 'map',
-    style: {
-      version: 8,
-      projection: { type: 'globe' },
-      sources: {
-        land: { type: 'geojson', data: landSrc },
-        imagery: { type: 'raster', tiles: [imageryUrl], tileSize: 256, maxzoom: imageryMax, attribution: imageryAttr },
-        ref: { type: 'raster', tiles: [CFG.basemap.labels], tileSize: 256, maxzoom: 13 }
+  function createMap() {
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: {
+        version: 8,
+        projection: { type: 'globe' },
+        sources: {
+          land: { type: 'geojson', data: landSrc },
+          imagery: { type: 'raster', tiles: [imageryUrl], tileSize: 256, maxzoom: imageryMax, attribution: imageryAttr },
+          ref: { type: 'raster', tiles: [CFG.basemap.labels], tileSize: 256, maxzoom: 13 }
+        },
+        layers: [
+          { id: 'ocean', type: 'background', paint: { 'background-color': '#0a2840' } },
+          { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#2d4a3b' } },
+          { id: 'imagery', type: 'raster', source: 'imagery', paint: { 'raster-fade-duration': 120 } },
+          { id: 'labels', type: 'raster', source: 'ref', paint: { 'raster-fade-duration': 120 } }
+        ]
       },
-      layers: [
-        { id: 'ocean', type: 'background', paint: { 'background-color': '#0a2840' } },
-        { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#2d4a3b' } },
-        { id: 'imagery', type: 'raster', source: 'imagery', paint: { 'raster-fade-duration': 120 } },
-        { id: 'labels', type: 'raster', source: 'ref', paint: { 'raster-fade-duration': 120 } }
-      ]
-    },
-    center: [HOME.lng, HOME.lat],
-    zoom: fitZoom(),
-    minZoom: 0.1,
-    maxZoom: 17,
-    maxPitch: 65,
-    attributionControl: false,
-    fadeDuration: 150,
-    canvasContextAttributes: { antialias: true }
-  });
-  window.__globe = map;   // handy for debugging in the console
-  map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
-  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
-  map.touchZoomRotate.disableRotation();   // two-finger gestures stay pinch-zoom only on touch screens
+      center: hero.locationCenter,
+      zoom: fitZoom(),
+      scrollZoom: false,
+      cooperativeGestures: true,
+      minZoom: 0.1,
+      maxZoom: 17,
+      maxPitch: 65,
+      attributionControl: false,
+      fadeDuration: 150,
+      canvasContextAttributes: { antialias: true }
+    });
+    window.__globe = map;   // handy for debugging in the console
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+    map.touchZoomRotate.disableRotation();   // two-finger gestures stay pinch-zoom only on touch screens
 
-  const ready = new Promise((res) => map.once('load', () => { map.setPadding(padding()); res(); }));
+    map.once("load", () => map.setPadding(padding()));
 
-  /* ── auto-rotation: pauses while you touch the globe, resumes a few seconds later ── */
-  let pointerDown = false, lastInteract = 0, lastT = 0, userZoomed = false;
-  const rotateOn = !reducedMotion;
-  const mapEl = $('map');
-  const touch = () => { lastInteract = performance.now(); };
-  mapEl.addEventListener('pointerdown', () => { pointerDown = true; touch(); });
-  window.addEventListener('pointerup', () => { pointerDown = false; touch(); });
-  window.addEventListener('pointercancel', () => { pointerDown = false; touch(); });
-  mapEl.addEventListener('wheel', touch, { passive: true });
-  map.on('movestart', (e) => { if (e.originalEvent) touch(); });
-  map.on('zoomstart', (e) => { if (e.originalEvent) userZoomed = true; });
+    map.on('zoomstart', e => { if (e.originalEvent) userZoomed = true; });
+    let baseLoaded = false, baseErrors = 0;
+    map.on('data', (e) => { if (e.sourceId === 'imagery' && e.tile) baseLoaded = true; });
+    map.on('error', (e) => {
+      if (!e || e.sourceId !== 'imagery' || baseLoaded || CFG.basemap.provider !== 'maptiler') return;
+      if (++baseErrors < 3) return;
+      CFG.basemap.provider = 'esri';
+      map.removeLayer('imagery'); map.removeSource('imagery');
+      map.addSource('imagery', { type: 'raster', tiles: [CFG.basemap.imageryFallback], tileSize: 256, maxzoom: 18,
+        attribution: 'Imagery © Esri, Vantor, Earthstar Geographics, GIS User Community' });
+      map.addLayer({ id: 'imagery', type: 'raster', source: 'imagery', paint: { 'raster-fade-duration': 120 } }, 'labels');
+      if (logo) logo.hidden = true;
+    });
 
-  function tick(t) {
-    const dt = Math.min(64, t - (lastT || t));
-    lastT = t;
-    if (rotateOn && heroVisible && !document.hidden && !pointerDown && t - lastInteract > 3000 &&
-        map.getZoom() < 4.5 && !map.isMoving()) {
-      const c = map.getCenter();
-      map.jumpTo({ center: [c.lng + dt * 0.008, c.lat] });   // gentle rotation: 8 degrees per second
-    }
-    requestAnimationFrame(tick);
+    let rz;
+    window.addEventListener('resize', () => {
+      clearTimeout(rz);
+      rz = setTimeout(() => {
+        map.resize();
+        map.setPadding(padding());
+        if (!userZoomed) map.setZoom(fitZoom());
+      }, 120);
+    });
   }
-  ready.then(() => requestAnimationFrame(tick));
-
-  /* ── if MapTiler fails (key missing / blocked / over the free quota) switch to free Esri imagery ── */
-  let baseLoaded = false, baseErrors = 0;
-  map.on('data', (e) => { if (e.sourceId === 'imagery' && e.tile) baseLoaded = true; });
-  map.on('error', (e) => {
-    if (!e || e.sourceId !== 'imagery' || baseLoaded || CFG.basemap.provider !== 'maptiler') return;
-    if (++baseErrors < 3) return;
-    CFG.basemap.provider = 'esri';
-    map.removeLayer('imagery'); map.removeSource('imagery');
-    map.addSource('imagery', { type: 'raster', tiles: [CFG.basemap.imageryFallback], tileSize: 256, maxzoom: 18,
-      attribution: 'Imagery © Esri, Vantor, Earthstar Geographics, GIS User Community' });
-    map.addLayer({ id: 'imagery', type: 'raster', source: 'imagery', paint: { 'raster-fade-duration': 120 } }, 'labels');
-    if (logo) logo.hidden = true;
-  });
-
-  let rz;
-  window.addEventListener('resize', () => {
-    clearTimeout(rz);
-    rz = setTimeout(() => {
-      map.resize();
-      map.setPadding(padding());
-      if (!userZoomed) map.setZoom(fitZoom());
-    }, 120);
-  });
 })();
