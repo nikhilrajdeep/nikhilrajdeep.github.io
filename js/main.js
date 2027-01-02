@@ -122,20 +122,31 @@
     const beam = make('path', { fill: 'url(#orbit-light)' });
     const rays = make('path', { class: 'orbit-rays' });
     const sat = make('use', { href: '#name-orbit-glyph' });
+    const phone = matchMedia('(max-width: 699px)');
     let width = 1, height = 1, corners = [];
+    let startX, midY, rise;
+    function position(p) {
+      return { x: startX + (width - 2 * startX) * p, y: midY + rise * (2 * p - 1) ** 2 };
+    }
     function measure() {
       width = frame.clientWidth;
       height = frame.clientHeight + 80;
       const top = 80 + parseFloat(getComputedStyle(frame, '::before').top);
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
       corners = [[1, top], [width - 1, top], [width - 1, height - 1], [1, height - 1]];
-      track.setAttribute('d', `M-60 55 Q${width / 2} -7 ${width + 60} 55`);
+      // In the narrow layout, keep the full pass between the header and name.
+      startX = phone.matches ? 32 : -60;
+      midY = phone.matches ? 76 : 24;
+      rise = phone.matches ? 14 : 31;
+      const edge = midY + rise;
+      track.setAttribute('d', `M${startX} ${edge} Q${width / 2} ${midY - rise} ${width - startX} ${edge}`);
+      if (reducedMotion) requestAnimationFrame(render);
     }
     new ResizeObserver(measure).observe(frame);
     document.fonts.ready.then(measure);
     measure();
     const smooth = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
-    const position = (p) => ({ x: -60 + (width + 120) * p, y: 24 + 31 * Math.pow(p * 2 - 1, 2) });
+    phone.addEventListener("change", measure);
     const geometry = (p) => {
       const { x, y } = position(p);
       const origin = `${x.toFixed(2)} ${(y + 10).toFixed(2)}`;
@@ -149,8 +160,10 @@
     function render(t) {
       if (previous && heroVisible && !document.hidden) elapsed += Math.min(t - previous, 80);
       previous = t;
-      // A 12-second pass followed by a 4-second quiet interval.
-      const p = reducedMotion ? .12 : Math.min(1, (elapsed % 16000) / 12000);
+      // Start in view on phones. Keep the original desktop timing.
+      const p = phone.matches
+        ? (reducedMotion ? .5 : ((elapsed + 1900) % 9000) / 9000)
+        : (reducedMotion ? .12 : Math.min(1, (elapsed % 16000) / 12000));
       const acquisition = reducedMotion ? 0 : smooth((p - .18) / .1) * (1 - smooth((p - .72) / .12));
       const fade = smooth(p / .08) * (1 - smooth((p - .92) / .08));
       const g = geometry(p);
